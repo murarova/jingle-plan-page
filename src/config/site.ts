@@ -6,6 +6,8 @@ export const APK_PATH = "/downloads/jingle-plan.apk";
 
 export const ANDROID_PACKAGE = "com.murarova.jingleplan";
 
+export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
+
 export const YEAR_PASS_AMOUNT = 599.99;
 
 export const YEAR_PASS_CURRENCY = "UAH";

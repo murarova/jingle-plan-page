@@ -2,9 +2,12 @@ import { useEffect, useState, type MouseEvent } from "react";
 
 import { track } from "@/analytics/track";
 import badge from "@/assets/app-store-badge.svg";
+import playBadgeEn from "@/assets/google-play-badge-en.png";
+import playBadgeUk from "@/assets/google-play-badge-uk.png";
 import { AndroidIcon, Spinner } from "@/components/icons";
 import { useI18n } from "@/hooks/use-i18n";
 import { useSiteData } from "@/hooks/use-site-data";
+import type { Lang } from "@/types/lang";
 
 const PREPARING_MS = 4000;
 
@@ -24,6 +27,16 @@ const disabledClass = "cursor-not-allowed opacity-70 hover:translate-y-0";
 const regularClass = "min-h-14 gap-3 px-[22px] py-2.5 text-base";
 
 const compactClass = "h-12 w-36 justify-center gap-2 justify-self-center px-2 text-[15px]";
+
+const playBadgeSrc: Record<Lang, string> = {
+  uk: playBadgeUk,
+  en: playBadgeEn,
+};
+
+const playBadgeClass: Record<Lang, { regular: string; compact: string }> = {
+  uk: { regular: "h-[73px] w-auto", compact: "h-[63px] w-auto" },
+  en: { regular: "h-[83px] w-auto", compact: "h-[71px] w-auto" },
+};
 
 function Label({ small, name, compact }: { small: string; name: string; compact: boolean }) {
   if (compact) return <span>{name}</span>;
@@ -82,11 +95,9 @@ export function AndroidButton({
   withApkLabel?: boolean;
   compact?: boolean;
 }) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const { links, apk } = useSiteData();
   const android = links.android;
-  const isApk = android.type === "apk";
-  const name = compact ? t.stores.androidShort : isApk && withApkLabel ? t.stores.androidApkName : t.stores.androidName;
   const [preparing, setPreparing] = useState(false);
 
   useEffect(() => {
@@ -94,6 +105,41 @@ export function AndroidButton({
     const timer = window.setTimeout(() => setPreparing(false), PREPARING_MS);
     return () => window.clearTimeout(timer);
   }, [preparing]);
+
+  if (android.type === "play") {
+    const image = (
+      <img
+        src={playBadgeSrc[lang]}
+        alt={t.stores.playStoreAlt}
+        width={646}
+        height={250}
+        className={`block ${compact ? playBadgeClass[lang].compact : playBadgeClass[lang].regular}`}
+      />
+    );
+    const wrapperClass = compact ? "justify-self-center" : "";
+
+    if (!android.url) {
+      return (
+        <span aria-disabled="true" className={`inline-flex cursor-not-allowed opacity-60 ${wrapperClass}`}>
+          {image}
+        </span>
+      );
+    }
+
+    return (
+      <a
+        href={android.url}
+        rel="noopener"
+        className={`btn-lift inline-flex rounded-xl focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-candy ${wrapperClass}`}
+        onClick={() => track("click_android_download", { placement, source: "play", action: "store" })}
+      >
+        {image}
+      </a>
+    );
+  }
+
+  const isApk = android.type === "apk";
+  const name = compact ? t.stores.androidShort : isApk && withApkLabel ? t.stores.androidApkName : t.stores.androidName;
 
   if (isApk && !apk.available) {
     return (

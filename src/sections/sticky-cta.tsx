@@ -23,7 +23,7 @@ export function StickyCta() {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2.5 border-t border-ivory-line bg-ivory-card/95 px-3.5 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md transition-transform duration-200 lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 items-center gap-2.5 border-t border-ivory-line bg-ivory-card/95 px-3.5 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md transition-transform duration-200 lg:hidden ${
         hidden ? "pointer-events-none translate-y-full" : ""
       }`}
     >
