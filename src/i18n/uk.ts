@@ -36,6 +36,7 @@ export const uk = {
   stores: {
     appStoreName: "App Store",
     appStoreAlt: "Завантажити з App Store",
+    playStoreAlt: "Завантажити з Google Play",
     androidSmall: "Завантажити для",
     androidName: "Android",
     androidApkName: "Android (APK)",
@@ -120,7 +121,7 @@ export const uk = {
       ios: { label: "iPhone", text: "Встановлення з App Store" },
       android: {
         label: "Android",
-        text: "Завантаж файл APK із офіційного сайту Jingle Plan. Скоро — в Google Play.",
+        text: "Встановлення з Google Play",
       },
     },
     subscriptionTitle: "Про підписку.",

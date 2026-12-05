@@ -38,6 +38,7 @@ export const en: Dictionary = {
   stores: {
     appStoreName: "App Store",
     appStoreAlt: "Download on the App Store",
+    playStoreAlt: "Get it on Google Play",
     androidSmall: "Download for",
     androidName: "Android",
     androidApkName: "Android (APK)",
@@ -122,7 +123,7 @@ export const en: Dictionary = {
       ios: { label: "iPhone and iPad", text: "Install from the App Store" },
       android: {
         label: "Android",
-        text: "Download the APK file from our website",
+        text: "Install from Google Play",
       },
     },
     subscriptionTitle: "About the subscription.",
