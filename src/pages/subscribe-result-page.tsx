@@ -6,6 +6,7 @@ import { track } from "@/analytics/track";
 import { Spinner } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { ShortHeader } from "@/components/short-header";
+import { YEAR_PASS_AMOUNT, YEAR_PASS_CURRENCY } from "@/config/site";
 import {
   readOrderStatus,
   readRememberedCheckout,
@@ -113,6 +114,11 @@ export function SubscribeResultPage() {
       if (status === "approved") {
         setPhase("approved");
         track("subscribe_payment_result", { status: "approved" });
+        track("purchase", {
+          transaction_id: remembered.orderReference,
+          value: YEAR_PASS_AMOUNT,
+          currency: YEAR_PASS_CURRENCY,
+        });
         return;
       }
       if (status === "declined" || status === "refunded") {

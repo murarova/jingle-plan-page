@@ -23,7 +23,8 @@ export type AnalyticsEvent =
   | "click_buy_subscription"
   | "subscribe_checkout_started"
   | "subscribe_checkout_failed"
-  | "subscribe_payment_result";
+  | "subscribe_payment_result"
+  | "purchase";
 
 type EventParams = Record<string, string | number | boolean>;
 
@@ -40,7 +41,7 @@ let activeLang = "uk";
 function dispatch(event: QueuedEvent): void {
   const params = { ...getUtm(), language: activeLang, ...event.params };
   sendGa4Event(event.name, params);
-  if (event.name !== "page_view") sendMetaEvent(event.name, params);
+  if (event.name !== "page_view" && event.name !== "purchase") sendMetaEvent(event.name, params);
 }
 
 function flush(): void {
